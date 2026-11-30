@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">A smiling hand drawing a colourful melody line in the air, with notes along the way</title>
+  <rect width="960" height="520" fill="#fdf7ee"/>
+  <!-- the melody line drawn in the air -->
+  <path d="M250 330 C 300 200, 380 180, 430 250 S 540 360, 600 250 S 720 110, 800 170" fill="none" stroke="#e8d9bf" stroke-width="34" stroke-linecap="round"/>
+  <path d="M250 330 C 300 200, 380 180, 430 250 S 540 360, 600 250 S 720 110, 800 170" fill="none" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <!-- coloured dots on the line -->
+  <g stroke="#2b2b2b" stroke-width="7">
+    <circle cx="340" cy="212" r="22" fill="#5b9bd5"/>
+    <circle cx="470" cy="300" r="22" fill="#6dbe7b"/>
+    <circle cx="600" cy="250" r="22" fill="#f4cf5d"/>
+    <circle cx="720" cy="140" r="22" fill="#d75c4b"/>
+  </g>
+  <!-- floating notes -->
+  <g fill="#2b2b2b" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="530" cy="140" rx="22" ry="16" transform="rotate(-20 530 140)"/>
+    <path d="M549 133 V62 Q575 72 584 96" fill="none"/>
+    <ellipse cx="850" cy="300" rx="20" ry="15" transform="rotate(-20 850 300)"/>
+    <ellipse cx="910" cy="282" rx="20" ry="15" transform="rotate(-20 910 282)"/>
+    <path d="M867 294 V220 L927 204 V276" fill="none"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="none" stroke="#f4cf5d" stroke-width="8" stroke-linecap="round">
+    <path d="M820 120 V150 M805 135 H835"/>
+    <path d="M380 110 V134 M368 122 H392"/>
+  </g>
+  <!-- the hand with a magic pointer finger -->
+  <g stroke="#2b2b2b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 470 L150 410 Q150 380 175 372 L215 360 L262 338 Q280 330 286 346 Q290 360 274 370 L240 392 L262 392 Q282 394 280 414 Q278 430 258 430 L262 436 Q280 440 276 458 Q272 472 254 472 L246 474 Q262 482 254 496 Q246 506 228 504 L190 504 Q160 504 150 470 Z" fill="#f6c9a8"/>
+    <rect x="96" y="440" width="64" height="80" rx="14" fill="#5b9bd5"/>
+  </g>
+  <!-- face on the hand -->
+  <g fill="#2b2b2b">
+    <circle cx="190" cy="420" r="8"/><circle cx="226" cy="414" r="8"/>
+  </g>
+  <g fill="#f0a8a0">
+    <circle cx="176" cy="442" r="11"/><circle cx="242" cy="434" r="11"/>
+  </g>
+  <path d="M196 444 Q210 458 224 440" fill="none" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round"/>
+  <!-- motion marks at the fingertip -->
+  <g stroke="#2b2b2b" stroke-width="7" stroke-linecap="round">
+    <path d="M300 300 L314 284"/><path d="M314 320 L334 314"/>
+  </g>
+</svg>
