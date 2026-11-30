@@ -1,8 +1,8 @@
 // Lists every page for search engines. New pages in src/pages are added automatically.
 // Left out: the error page, the two short link pages that are hidden from search (t8, dataduo),
-// and the password-protected pages (applications, compo-train).
+// and the password-protected pages (applications, compo-train, birythm).
 // The old Wix addresses are redirects, so they never appear here.
-const excluded = new Set(['404', 't8', 'dataduo', 'applications', 'compo-train']);
+const excluded = new Set(['404', 't8', 'dataduo', 'applications', 'compo-train', 'birythm']);
 
 export function GET({ site }) {
   const slugs = Object.keys(import.meta.glob('./*.astro'))

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Locked from '../components/Locked.astro';
+// Password protected for now. The app is in _protected/birythm.html, a copy of
+// Dropbox/LUXEMBURG/UniLu_TechProject/Birhythm/index.html,
+// encrypted into public/protected/ by scripts/protect.mjs.
+// After changing the app there, copy it to _protected/ and run the script again.
+---
+<Base title="BiRythm | MuTechLab" description="BiRythm: practice the combination of meters." path="/birythm" noindex>
+  <div class="page app-page">
+<Locked file="/protected/birythm.json" mode="app" title="BiRythm" />
+  </div>
+</Base>

@@ -11,6 +11,7 @@ import { webcrypto as crypto } from 'node:crypto';
 const files = {
   '_protected/applications.html': 'public/protected/applications.json',
   '_protected/compo-train.html': 'public/protected/compo-train.json',
+  '_protected/birythm.html': 'public/protected/birythm.json',
 };
 const ITERATIONS = 250000;
 

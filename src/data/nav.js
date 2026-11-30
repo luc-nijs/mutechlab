@@ -4,6 +4,6 @@ export const nav = [
   { label: 'ABOUT', href: '/about' },
   { label: 'FNR_PSPClassic', href: '/fnr', also: ['/team', '/technologies', '/media', '/agenda'] },
   { label: 'BEMLab', href: '/bemlab' },
-  { label: 'APPLICATIONS', href: '/applications', also: ['/compo-train'] },
+  { label: 'APPLICATIONS', href: '/applications', also: ['/compo-train', '/birythm'] },
   { label: 'INTERACTIVE', href: '/contact' },
 ];
