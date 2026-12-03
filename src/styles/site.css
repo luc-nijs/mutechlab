@@ -78,7 +78,7 @@ header.top nav { flex: 1; }
 .disclaimer { max-width: 680px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--pale); color: var(--mid); font-size: 13px; font-style: italic; }
 
 /* Password form for protected pages */
-.lock-form { max-width: 360px; padding: 18px; border: 1px solid var(--pale); }
+.lock-form { max-width: 420px; padding: 18px; border: 1px solid var(--pale); }
 .lock-form p { margin: 0 0 12px; }
 .lock-form label { display: block; margin-bottom: 12px; color: var(--dark); font-weight: 600; }
 .lock-form input { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--mid); font: inherit; }

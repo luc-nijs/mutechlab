@@ -3,12 +3,14 @@
 // `file` is the encrypted file in public/protected/; `mode` says what to do with it:
 // "html" puts it in the page, "app" runs it in a frame (with a full-screen link).
 // Once the password is right, the key is kept for this browser tab, so other locked pages open directly.
+// Text placed inside <Locked>…</Locked> replaces the standard line above the password field.
 interface Props { file: string; mode: 'html' | 'app'; title?: string }
 const { file, mode, title = '' } = Astro.props;
+const hasNote = Astro.slots.has('default');
 ---
 <div class="locked" data-file={file} data-mode={mode} data-title={title}>
   <form class="lock-form">
-    <p>This page is password protected for now.</p>
+    {hasNote ? <slot /> : <p>This page is password protected for now.</p>}
     <label>Password <input type="password" name="pw" autocomplete="current-password" required /></label>
     <button type="submit">Open</button>
     <p class="lock-msg" role="alert" hidden></p>
