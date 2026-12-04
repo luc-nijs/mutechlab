@@ -66,10 +66,11 @@ header.top nav { flex: 1; }
 .app img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #fffaf0; }
 .app .sub { margin: 14px 0 6px; }
 .app p { margin: 0 0 8px; }
-.app .soon { margin-top: auto; color: var(--mid); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.app .soon { margin: 0; line-height: 22px; color: var(--mid); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 
-.app .by { color: var(--mid); font-size: 13px; font-style: italic; }
-.app a.open { margin-top: auto; font-weight: 600; }
+/* The creator line and the link below it sit at the bottom of every card, so they line up across a row. */
+.app .by { margin-top: auto; padding-top: 4px; color: var(--mid); font-size: 13px; font-style: italic; }
+.app a.open { display: block; line-height: 22px; font-weight: 600; }
 .soon-note { color: var(--mid); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 .app-back {margin: 0 0 10px; font-size: 14px; font-weight: 600; }
 .app-back span { margin: 0 6px; color: var(--mid); }
