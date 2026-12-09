@@ -1,8 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SHEET_CSV_URL, recordsFromCSV, current, newsHtml } from '../lib/news.js';
+
+// News is written into the page at the build (for search engines); the browser
+// then reads the sheet again, so new items show without waiting for a rebuild.
+let news = [];
+if (SHEET_CSV_URL) {
+  try {
+    const res = await fetch(SHEET_CSV_URL, { signal: AbortSignal.timeout(20000) });
+    if (res.ok) news = recordsFromCSV(await res.text());
+  } catch {}
+}
+const shown = current(news);
 ---
 <Base title="MuTechLab | Music Technology in Music Education, University of Luxembourg" description="MuTechLab, an initiative of the University of Luxembourg, promotes technology in music performance and education, training music teachers in dialogue with music students." path="/">
   <div class="page">
+<section class="news" id="news" hidden={!shown.length}>
+  <h2>News</h2>
+  <div id="news-list" set:html={newsHtml(shown)}></div>
+</section>
 <p>Dear Music teachers and students</p><p class=gap>Welcome to the <strong><span class="blue">MuTechLab</span></strong> website.</p><p class=gap><strong><span class="blue">MuTechLab</span> </strong>is an initiative taken by the Institute of Musicology and the Arts at the <strong><span class="orange"><a href="http://www.uni.lu/" target="_blank" rel="noopener">University of Luxembourg</a></span></strong>.</p><p>The objective of MuTechLab is to promote the use of technology in music performance and education, with a focus on training pre- and in-service music teachers in dialogue with music students.</p><p class=gap>A key rationale for the project is to integrate a range of technologies into musicians’ identities as performers, thereby fostering the broader incorporation of educational technology.</p><p class=gap>A first initiative was the<span class="blue"> <strong><a href="/fnr">FNR-funded PSP-Classic project</a></strong></span>.</p><p>MuTechLab has now become a course in the Bachelor in Music Education.</p><p>We are currently working on a certificate program for BEM graduates and in-service teachers.</p><p class=gap>More projects will follow in the near future!</p>
   </div>
 </Base>
+
+<script>
+  import { SHEET_CSV_URL, recordsFromCSV, current, newsHtml } from '../lib/news.js';
+  if (SHEET_CSV_URL) {
+    // Cache-bust per minute so a sheet edit is not masked by a stale copy.
+    fetch(SHEET_CSV_URL + '&v=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+      .then((text) => {
+        const shown = current(recordsFromCSV(text));
+        const list = document.getElementById('news-list');
+        const fresh = document.createElement('div');
+        fresh.innerHTML = newsHtml(shown);
+        // Redraw only when the news changed, so pictures already showing don't reload.
+        if (fresh.innerHTML !== list.innerHTML) list.innerHTML = fresh.innerHTML;
+        document.getElementById('news').hidden = !shown.length;
+      })
+      .catch(() => {});
+  }
+</script>
