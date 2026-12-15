@@ -2,7 +2,7 @@
 // The plain files stay in _protected/ (not in git); only the encrypted copies are published.
 //
 // Run after changing anything in _protected/:
-//   MTL_PASSWORD='...' node scripts/protect.mjs
+//   node scripts/protect.mjs        (asks for the password)
 //
 // AES-GCM with a key from PBKDF2-SHA256; the browser decrypts with the same password.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -15,8 +15,18 @@ const files = {
 };
 const ITERATIONS = 250000;
 
-const password = process.env.MTL_PASSWORD;
-if (!password) { console.error('Set MTL_PASSWORD first.'); process.exit(1); }
+// Without MTL_PASSWORD, ask for it (typing stays hidden).
+async function ask(q) {
+  const { createInterface } = await import('node:readline');
+  const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+  let asked = false;
+  rl._writeToOutput = (s) => { if (!asked) { process.stdout.write(s); asked = true; } };
+  const answer = await new Promise((res) => rl.question(q, res));
+  rl.close(); process.stdout.write('\n');
+  return answer;
+}
+const password = process.env.MTL_PASSWORD || await ask('Site password: ');
+if (!password) { console.error('No password given.'); process.exit(1); }
 
 const b64 = (buf) => Buffer.from(buf).toString('base64');
 const salt = crypto.getRandomValues(new Uint8Array(16));

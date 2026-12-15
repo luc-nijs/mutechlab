@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">A smiling child sings while one raised hand moves up and down, and the sung notes follow the hand like a path in the air</title>
+  <rect width="960" height="520" fill="#fdf7ee"/>
+
+  <!-- the path the hand travels, as a soft band in the air -->
+  <path d="M330 250 C 400 120, 470 110, 540 180 S 680 300, 760 170 S 860 90, 900 130" fill="none" stroke="#efe3cc" stroke-width="46" stroke-linecap="round"/>
+  <!-- the same path as a dashed line the hand has drawn -->
+  <path d="M330 250 C 400 120, 470 110, 540 180 S 680 300, 760 170 S 860 90, 900 130" fill="none" stroke="#5b9bd5" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
+
+  <!-- notes riding on the path: higher hand, higher note -->
+  <g stroke="#2b2b2b" stroke-width="6" stroke-linecap="round">
+    <g fill="#d75c4b"><ellipse cx="420" cy="140" rx="19" ry="14" transform="rotate(-20 420 140)"/><path d="M437 134 V82" fill="none"/></g>
+    <g fill="#f4cf5d"><ellipse cx="540" cy="180" rx="19" ry="14" transform="rotate(-20 540 180)"/><path d="M557 174 V122" fill="none"/></g>
+    <g fill="#6dbe7b"><ellipse cx="640" cy="250" rx="19" ry="14" transform="rotate(-20 640 250)"/><path d="M657 244 V192" fill="none"/></g>
+    <g fill="#9b7fd1"><ellipse cx="760" cy="170" rx="19" ry="14" transform="rotate(-20 760 170)"/><path d="M777 164 V112" fill="none"/></g>
+    <g fill="#5b9bd5"><ellipse cx="870" cy="112" rx="19" ry="14" transform="rotate(-20 870 112)"/><path d="M887 106 V54 Q908 62 914 82" fill="none"/></g>
+  </g>
+
+  <!-- up and down arrows: the hand guides the pitch -->
+  <g fill="none" stroke="#9b7fd1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 400 V320 m-18 20 l18 -20 l18 20"/>
+    <path d="M410 320 V400 m-18 -20 l18 20 l18 -20"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="none" stroke="#f4cf5d" stroke-width="7" stroke-linecap="round">
+    <path d="M600 90 v24 m-12 -12 h24"/>
+    <path d="M820 260 v22 m-11 -11 h22"/>
+    <path d="M480 300 v22 m-11 -11 h22"/>
+  </g>
+
+  <!-- the child -->
+  <g stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- body -->
+    <path d="M110 520 Q110 420 200 410 Q290 420 290 520 Z" fill="#5b9bd5"/>
+    <!-- raised arm -->
+    <path d="M262 440 Q300 340 318 262" fill="none" stroke="#2b2b2b" stroke-width="36"/>
+    <path d="M262 440 Q300 340 318 262" fill="none" stroke="#5b9bd5" stroke-width="24"/>
+    <!-- open hand, palm flat like a conductor -->
+    <path d="M296 262 Q300 232 330 232 Q356 236 352 262 Q340 276 318 276 Q300 274 296 262 Z" fill="#f6c9a8"/>
+    <path d="M306 238 L300 214 M320 232 L320 206 M336 234 L342 210 M350 246 L364 230" fill="none" stroke="#2b2b2b" stroke-width="18"/>
+    <path d="M306 238 L300 214 M320 232 L320 206 M336 234 L342 210 M350 246 L364 230" fill="none" stroke="#f6c9a8" stroke-width="8"/>
+    <!-- head -->
+    <circle cx="200" cy="330" r="74" fill="#f6c9a8"/>
+    <path d="M128 318 Q130 248 200 248 Q272 248 274 318 Q248 290 214 296 Q186 270 160 300 Q140 300 128 318 Z" fill="#8a5a3c"/>
+  </g>
+  <!-- face: eyes looking up at the hand, mouth open in song -->
+  <g stroke="#2b2b2b" stroke-linecap="round">
+    <path d="M176 322 q8 -8 16 0" fill="none" stroke-width="6"/>
+    <path d="M222 322 q8 -8 16 0" fill="none" stroke-width="6"/>
+    <ellipse cx="210" cy="366" rx="14" ry="18" fill="#d75c4b" stroke-width="6"/>
+    <circle cx="166" cy="352" r="10" fill="#f2a58e" stroke="none"/>
+    <circle cx="252" cy="352" r="10" fill="#f2a58e" stroke="none"/>
+  </g>
+</svg>
