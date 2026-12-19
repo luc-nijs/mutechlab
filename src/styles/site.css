@@ -177,7 +177,8 @@ html:has(.lb[open]) { overflow: hidden; }
 .news-item p { flex: 1; min-width: 0; font-size: 16px; line-height: 1.45; color: var(--dark); }
 .news-item .more { font-weight: 700; white-space: nowrap; }
 .news-item .more:hover { text-decoration: underline; }
-.news-picture { flex: none; width: 160px; height: 107px; object-fit: cover; }
+/* The whole picture shows, never cropped: logos can be very wide. */
+.news-picture { flex: none; width: auto; height: auto; max-width: 240px; max-height: 120px; object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) {
   .cf.live .cf-item { transition: none; }
@@ -204,7 +205,7 @@ footer img { height: 40px; width: auto; }
   .page { padding-top: 16px; }
   .news { padding: 16px 16px 18px; }
   .news-item { flex-direction: column; gap: 10px; }
-  .news-picture { width: 100%; height: auto; max-height: 220px; }
+  .news-picture { max-width: 100%; max-height: 220px; }
   .cols { columns: 1; }
   .two, .cards { grid-template-columns: 1fr; }
   .sessions { grid-template-columns: repeat(2, 1fr); }
