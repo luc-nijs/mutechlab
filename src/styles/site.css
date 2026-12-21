@@ -53,7 +53,12 @@ header.top nav { flex: 1; }
 .partners { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 32px; margin-top: 16px; }
 .partners img { max-height: 36px; width: auto; }
 
-/* BEMLab */
+/* BEMLab: one tile per semester, each leading to its own page */
+.semesters { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.semester { display: block; padding: 32px 26px; background: var(--pale); border-left: 4px solid var(--red); color: var(--text); }
+.semester h2 { margin: 0 0 6px; font: 600 24px/1.25 var(--head); color: var(--dark); }
+.semester:hover h2 { color: var(--red); }
+.semester-text { max-width: 860px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--pale); }
 .card { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; font-size: 13.5px; line-height: 1.4; }
 .card .sub { margin: 0 0 8px; font-size: 16px; }
@@ -207,7 +212,7 @@ footer img { height: 40px; width: auto; }
   .news-item { flex-direction: column; gap: 10px; }
   .news-picture { max-width: 100%; max-height: 220px; }
   .cols { columns: 1; }
-  .two, .cards { grid-template-columns: 1fr; }
+  .two, .cards, .semesters { grid-template-columns: 1fr; }
   .sessions { grid-template-columns: repeat(2, 1fr); }
   .people, .techs { grid-template-columns: repeat(3, 1fr); }
   .bio { grid-template-columns: 1fr; }
