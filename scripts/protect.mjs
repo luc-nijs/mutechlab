@@ -2,7 +2,7 @@
 // The plain files stay in _protected/ (not in git); only the encrypted copies are published.
 //
 // Run after changing anything in _protected/:
-//   node scripts/protect.mjs        (asks for the password)
+//   node scripts/protect.mjs        (asks for the password in a small window on a Mac)
 //
 // AES-GCM with a key from PBKDF2-SHA256; the browser decrypts with the same password.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -16,16 +16,40 @@ const files = {
 const ITERATIONS = 250000;
 
 // Without MTL_PASSWORD, ask for it (typing stays hidden).
-async function ask(q) {
-  const { createInterface } = await import('node:readline');
-  const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-  let asked = false;
-  rl._writeToOutput = (s) => { if (!asked) { process.stdout.write(s); asked = true; } };
-  const answer = await new Promise((res) => rl.question(q, res));
-  rl.close(); process.stdout.write('\n');
-  return answer;
+function ask(q) {
+  process.stdout.write(q);
+  const input = process.stdin;
+  return new Promise((resolve) => {
+    let answer = '';
+    const done = () => {
+      if (input.isTTY) input.setRawMode(false);
+      input.pause(); input.removeListener('data', onData);
+      process.stdout.write('\n'); resolve(answer);
+    };
+    const onData = (buf) => {
+      for (const ch of buf.toString('utf8')) {
+        if (ch === '\r' || ch === '\n') return done();
+        if (ch === '\u0003') { process.stdout.write('\n'); process.exit(130); } // Ctrl-C
+        if (ch === '\u007f' || ch === '\b') answer = answer.slice(0, -1);       // backspace
+        else if (ch >= ' ') answer += ch;
+      }
+    };
+    if (input.isTTY) input.setRawMode(true);
+    input.setEncoding('utf8'); input.resume(); input.on('data', onData);
+  });
 }
-const password = process.env.MTL_PASSWORD || await ask('Site password: ');
+// On a Mac, a small password window; elsewhere (or with --terminal), the terminal prompt.
+async function askMac() {
+  const { execFileSync } = await import('node:child_process');
+  try {
+    return execFileSync('osascript', ['-e',
+      'text returned of (display dialog "MuTechLab site password, to encrypt the protected pages:" ' +
+      'default answer "" with hidden answer with title "MuTechLab" buttons {"Cancel", "Encrypt"} default button "Encrypt")'],
+      { encoding: 'utf8' }).replace(/\n$/, '');
+  } catch { return ''; } // Cancel
+}
+const password = process.env.MTL_PASSWORD
+  || (process.platform === 'darwin' && !process.argv.includes('--terminal') ? await askMac() : await ask('Site password: '));
 if (!password) { console.error('No password given.'); process.exit(1); }
 
 const b64 = (buf) => Buffer.from(buf).toString('base64');
