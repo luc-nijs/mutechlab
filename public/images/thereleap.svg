@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">A smiling child plays music in the air: two hands hover above a small motion sensor on a table, and a wavy line of notes rises beside them</title>
+  <rect width="960" height="520" fill="#fdf7ee"/>
+
+  <!-- the sound: one long gliding tone, as on a theremin -->
+  <path d="M610 250 C 650 150, 700 150, 735 215 S 820 300, 900 130" fill="none" stroke="#efe3cc" stroke-width="46" stroke-linecap="round"/>
+  <path d="M610 250 C 650 150, 700 150, 735 215 S 820 300, 900 130" fill="none" stroke="#5b9bd5" stroke-width="10" stroke-linecap="round"/>
+  <g stroke="#2b2b2b" stroke-width="6" stroke-linecap="round">
+    <g fill="#d75c4b"><ellipse cx="672" cy="152" rx="19" ry="14" transform="rotate(-20 672 152)"/><path d="M689 146 V92" fill="none"/></g>
+    <g fill="#f4cf5d"><ellipse cx="775" cy="262" rx="19" ry="14" transform="rotate(-20 775 262)"/><path d="M792 256 V202" fill="none"/></g>
+    <g fill="#9b7fd1"><ellipse cx="884" cy="152" rx="19" ry="14" transform="rotate(-20 884 152)"/><path d="M901 146 V92 Q922 100 928 120" fill="none"/></g>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="none" stroke="#f4cf5d" stroke-width="7" stroke-linecap="round">
+    <path d="M150 130 v24 m-12 -12 h24"/>
+    <path d="M590 90 v22 m-11 -11 h22"/>
+    <path d="M850 330 v22 m-11 -11 h22"/>
+  </g>
+
+  <!-- the child, behind the table -->
+  <g stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M250 440 Q250 300 350 292 Q450 300 450 440 Z" fill="#9b7fd1"/>
+    <circle cx="350" cy="208" r="74" fill="#f6c9a8"/>
+    <path d="M278 200 Q276 124 350 124 Q424 124 422 200 Q404 164 366 170 Q330 176 306 164 Q290 176 278 200 Z" fill="#2f2a28"/>
+  </g>
+  <g stroke="#2b2b2b" stroke-linecap="round">
+    <circle cx="328" cy="212" r="5" fill="#2b2b2b" stroke="none"/>
+    <circle cx="378" cy="212" r="5" fill="#2b2b2b" stroke="none"/>
+    <path d="M330 238 Q353 260 376 238" fill="none" stroke-width="6"/>
+    <circle cx="308" cy="234" r="10" fill="#f2a58e" stroke="none"/>
+    <circle cx="398" cy="234" r="10" fill="#f2a58e" stroke="none"/>
+  </g>
+
+  <!-- table -->
+  <rect x="90" y="436" width="560" height="24" rx="8" fill="#d9a877" stroke="#2b2b2b" stroke-width="7"/>
+  <path d="M140 460 V520 M600 460 V520" stroke="#2b2b2b" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- the sensor and the space it sees -->
+  <path d="M322 414 L214 300 H486 L378 414 Z" fill="#6dbe7b" opacity=".28"/>
+  <g fill="none" stroke="#6dbe7b" stroke-width="6" stroke-linecap="round">
+    <path d="M322 392 Q350 380 378 392"/>
+    <path d="M300 368 Q350 346 400 368"/>
+  </g>
+  <rect x="302" y="412" width="96" height="24" rx="10" fill="#3d4650" stroke="#2b2b2b" stroke-width="7"/>
+  <circle cx="350" cy="424" r="4" fill="#6dbe7b"/>
+
+  <!-- arms and open hands hovering above the sensor, one lower and one higher -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M268 344 Q196 392 214 346" stroke="#2b2b2b" stroke-width="36"/>
+    <path d="M268 344 Q196 392 214 346" stroke="#9b7fd1" stroke-width="22"/>
+    <path d="M432 344 Q510 372 494 290" stroke="#2b2b2b" stroke-width="36"/>
+    <path d="M432 344 Q510 372 494 290" stroke="#9b7fd1" stroke-width="22"/>
+    <path d="M204 318 L190 290 M216 312 L212 280 M230 314 L236 284 M242 324 L262 304" stroke="#2b2b2b" stroke-width="19"/>
+    <path d="M504 258 L518 230 M492 252 L496 220 M478 254 L472 224 M466 264 L446 244" stroke="#2b2b2b" stroke-width="19"/>
+  </g>
+  <g fill="#f6c9a8" stroke="#2b2b2b" stroke-width="7">
+    <circle cx="220" cy="328" r="23"/>
+    <circle cx="488" cy="268" r="23"/>
+  </g>
+  <g fill="none" stroke="#f6c9a8" stroke-width="9" stroke-linecap="round">
+    <path d="M206 322 L190 290 M216 316 L212 280 M229 318 L236 284 M238 328 L262 304"/>
+    <path d="M502 262 L518 230 M492 256 L496 220 M479 258 L472 224 M470 268 L446 244"/>
+  </g>
+</svg>

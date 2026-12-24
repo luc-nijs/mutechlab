@@ -41,11 +41,16 @@ function ask(q) {
 // On a Mac, a small password window; elsewhere (or with --terminal), the terminal prompt.
 async function askMac() {
   const { execFileSync } = await import('node:child_process');
+  // Comes to the front, and asks again when the field was left empty.
+  const script = `activate
+set hintText to ""
+repeat
+  set pw to text returned of (display dialog hintText & "MuTechLab site password, to encrypt the protected pages:" default answer "" with hidden answer with title "MuTechLab" buttons {"Cancel", "Encrypt"} default button "Encrypt")
+  if pw is not "" then return pw
+  set hintText to "The field was empty. "
+end repeat`;
   try {
-    return execFileSync('osascript', ['-e',
-      'text returned of (display dialog "MuTechLab site password, to encrypt the protected pages:" ' +
-      'default answer "" with hidden answer with title "MuTechLab" buttons {"Cancel", "Encrypt"} default button "Encrypt")'],
-      { encoding: 'utf8' }).replace(/\n$/, '');
+    return execFileSync('osascript', ['-e', script], { encoding: 'utf8' }).replace(/\n$/, '');
   } catch { return ''; } // Cancel
 }
 const password = process.env.MTL_PASSWORD
