@@ -93,6 +93,15 @@ header.top nav { flex: 1; }
 /* The creator line and the link below it sit at the bottom of every card, so they line up across a row. */
 .app .by { margin-top: auto; padding-top: 4px; color: var(--mid); font-size: 13px; font-style: italic; }
 .app a.open { display: block; line-height: 22px; font-weight: 600; }
+/* The idea behind an app, in a window over the page (opens without script, so it works in the locked content) */
+.rationale { position: fixed; inset: 0; width: min(720px, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 48px); margin: auto; padding: 30px 34px 32px; overflow-y: auto; background: #fff; border: 0; border-top: 4px solid var(--red); color: var(--text); line-height: 1.6; }
+.rationale:focus { outline: none; }
+.rationale::backdrop { background: rgba(30, 52, 70, .8); }
+.rationale .sub { margin: 0 0 14px; font-size: 22px; }
+.rationale p + p { margin-top: 14px; }
+.rationale-x { position: sticky; top: -16px; float: right; margin: -16px -18px 0 8px; width: 44px; height: 44px; background: #fff; border: 0; color: var(--dark); font-size: 30px; font-weight: 300; cursor: pointer; }
+.rationale-x:hover { color: var(--red); }
+html:has(.rationale:popover-open) { overflow: hidden; }
 .soon-note { color: var(--mid); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 .app-back {margin: 0 0 10px; font-size: 14px; font-weight: 600; }
 .app-back span { margin: 0 6px; color: var(--mid); }
