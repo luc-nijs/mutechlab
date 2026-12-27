@@ -66,6 +66,11 @@ header.top nav { flex: 1; }
 .film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--dark); }
 .button { display: inline-block; margin-top: 20px; padding: 8px 18px; background: var(--red); color: #fff; font-weight: 600; }
 .button:hover { background: var(--dark); color: #fff; }
+/* The dark blue of the vibe-coding film */
+.button.night { background: #111924; }
+.button.night:hover { background: var(--red); }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.buttons .button { margin-top: 0; }
 .prose li + li { margin-top: 6px; }
 .example { padding: 14px 18px; background: var(--pale); border-left: 4px solid var(--red); color: var(--dark); font-style: italic; }
 .support { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--pale); }
