@@ -73,8 +73,9 @@ const isOn = (item) => item.href === path || (item.also ?? []).includes(path);
       </button>
     </dialog>
     <script>
-      // Videos open in a large player over the page, and only load from YouTube once someone presses play.
-      const videos = [...document.querySelectorAll<HTMLButtonElement>('[data-yt]')];
+      // Videos open in a large player over the page, and only load once someone presses play:
+      // from YouTube (data-yt) or from our own site (data-mp4).
+      const videos = [...document.querySelectorAll<HTMLButtonElement>('[data-yt], [data-mp4]')];
       const lb = document.querySelector<HTMLDialogElement>('[data-video-lb]')!;
       const frame = lb.querySelector<HTMLElement>('[data-frame]')!;
       const info = lb.querySelector<HTMLElement>('[data-info]')!;
@@ -83,16 +84,28 @@ const isOn = (item) => item.href === path || (item.also ?? []).includes(path);
       function play(i: number) {
         current = (i + videos.length) % videos.length;
         const b = videos[current];
+        info.textContent = b.title === 'Video' ? '' : b.title;
+        if (b.dataset.mp4) {
+          const v = document.createElement('video');
+          v.src = b.dataset.mp4;
+          v.title = b.title;
+          v.controls = v.autoplay = v.playsInline = true;
+          frame.replaceChildren(v);
+          return;
+        }
         const f = document.createElement('iframe');
         f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
         f.title = b.title;
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.allowFullscreen = true;
         frame.replaceChildren(f);
-        info.textContent = b.title === 'Video' ? '' : b.title;
       }
 
-      videos.forEach((b, i) => b.addEventListener('click', () => { play(i); lb.showModal(); }));
+      videos.forEach((b, i) => b.addEventListener('click', () => {
+        document.querySelectorAll('video').forEach((v) => v.pause()); // a film on the page itself
+        play(i);
+        lb.showModal();
+      }));
       // With one video on the page there is nothing to move to.
       lb.querySelectorAll<HTMLElement>('.cf-nav').forEach((n) => { n.hidden = videos.length < 2; });
       lb.querySelector('[data-prev]')!.addEventListener('click', () => play(current - 1));
@@ -100,6 +113,7 @@ const isOn = (item) => item.href === path || (item.also ?? []).includes(path);
       lb.querySelector('[data-close]')!.addEventListener('click', () => lb.close());
       lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
       lb.addEventListener('keydown', (e) => {
+        if (videos.length < 2) return;
         if (e.key === 'ArrowLeft') play(current - 1);
         if (e.key === 'ArrowRight') play(current + 1);
       });

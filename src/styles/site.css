@@ -15,7 +15,9 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; back
 body > main { flex: 1; }
 img, iframe { display: block; max-width: 100%; height: auto; }
 a { color: var(--red); text-decoration: none; }
-a:hover { color: var(--dark); }
+/* A button that looks like a link, inside running text */
+.link { padding: 0; background: none; border: 0; color: var(--red); font: inherit; cursor: pointer; }
+a:hover, .link:hover { color: var(--dark); }
 p { margin: 0; }
 ul, ol { margin: 6px 0 0; padding-left: 22px; }
 .gap { margin-top: 12px; }
@@ -176,7 +178,7 @@ html:has(.lb[open]) { overflow: hidden; }
 .lb > img { max-width: 100%; max-height: 100%; width: auto; }
 .lb-box { width: min(1060px, 100%, calc((100dvh - 110px) * 16 / 9)); }
 .lb-frame { aspect-ratio: 16 / 9; background: #000; }
-.lb-frame iframe { width: 100%; height: 100%; border: 0; }
+.lb-frame iframe, .lb-frame video { display: block; width: 100%; height: 100%; border: 0; }
 .lb-info { padding: 10px 2px 0; color: #fff; font-size: 15px; }
 .lb .cf-nav[hidden] { display: none; }
 .lb .cf-nav { color: #fff; }
