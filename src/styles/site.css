@@ -99,6 +99,10 @@ header.top nav { flex: 1; }
 .rationale::backdrop { background: rgba(30, 52, 70, .8); }
 .rationale .sub { margin: 0 0 14px; font-size: 22px; }
 .rationale p + p { margin-top: 14px; }
+.rationale h3 { margin: 22px 0 8px; padding-top: 16px; border-top: 1px solid var(--pale); font: 600 16px/1.25 var(--head); color: var(--dark); }
+.refs { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.5; }
+.refs li { padding-left: 22px; text-indent: -22px; overflow-wrap: anywhere; }
+.refs li + li { margin-top: 7px; }
 .rationale-x { position: sticky; top: -16px; float: right; margin: -16px -18px 0 8px; width: 44px; height: 44px; background: #fff; border: 0; color: var(--dark); font-size: 30px; font-weight: 300; cursor: pointer; }
 .rationale-x:hover { color: var(--red); }
 html:has(.rationale:popover-open) { overflow: hidden; }
