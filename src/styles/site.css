@@ -59,6 +59,9 @@ header.top nav { flex: 1; }
 .semester h2 { margin: 0 0 6px; font: 600 24px/1.25 var(--head); color: var(--dark); }
 .semester:hover h2 { color: var(--red); }
 .semester-text { max-width: 860px; }
+/* Text with a film on its right; below it on a narrow screen */
+.with-film { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 24px 40px; align-items: start; }
+.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--dark); }
 .button { display: inline-block; margin-top: 20px; padding: 8px 18px; background: var(--red); color: #fff; font-weight: 600; }
 .button:hover { background: var(--dark); color: #fff; }
 .prose li + li { margin-top: 6px; }
@@ -220,6 +223,7 @@ footer img { height: 40px; width: auto; }
   .news-picture { max-width: 100%; max-height: 220px; }
   .cols { columns: 1; }
   .two, .cards, .semesters { grid-template-columns: 1fr; }
+  .with-film { grid-template-columns: minmax(0, 1fr); }
   .sessions { grid-template-columns: repeat(2, 1fr); }
   .people, .techs { grid-template-columns: repeat(3, 1fr); }
   .bio { grid-template-columns: 1fr; }
