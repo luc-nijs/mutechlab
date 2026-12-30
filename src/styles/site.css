@@ -42,8 +42,8 @@ header.top nav { flex: 1; }
 .sub:first-child { margin-top: 0; }
 .crumb { margin-bottom: 12px; font-size: 14px; }
 .subnav { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: -6px 0 22px; border-bottom: 1px solid var(--pale); font-size: 13px; font-weight: 600; letter-spacing: .05em; }
-.subnav a { margin-bottom: -1px; padding-bottom: 6px; border-bottom: 2px solid transparent; color: var(--text); text-decoration: none; }
-.subnav a:hover { color: var(--red); }
+.subnav a { margin-bottom: -1px; padding-bottom: 6px; border-bottom: 2px solid transparent; color: var(--red); text-decoration: none; }
+.subnav a:hover { color: var(--dark); }
 .subnav a.on { color: var(--red); border-color: var(--red); }
 
 /* Long text: two columns on a wide screen */
