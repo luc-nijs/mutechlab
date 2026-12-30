@@ -49,6 +49,9 @@ header.top nav { flex: 1; }
 /* Long text: two columns on a wide screen */
 .cols { columns: 2; column-gap: 36px; }
 .cols > * { break-inside: avoid-column; }
+/* FNR page: teachers in navy, next to the technologies in red */
+.teacher { color: var(--dark); }
+.teacher:hover { color: var(--red); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; align-items: start; }
 
 /* FNR */
